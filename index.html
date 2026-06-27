@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURÉA — A premium, slow-brewed herbal tea ritual. Experience golden tranquility, crafted with chamomile, cinnamon, ginger, mint, and cardamom.">
+  <title>AURÉA | The Art of Golden Calm</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lenis Smooth Scroll CSS (optional but good for smooth scroll layouts) -->
+  <style>
+    html.lenis {
+      height: auto;
+    }
+    .lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+    .lenis-stopped {
+      overflow: hidden;
+    }
+    .lenis-scrolling iframe {
+      pointer-events: none;
+    }
+  </style>
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=1.0.1">
+</head>
+<body>
+
+  <!-- Hidden SVG for global gradients definition -->
+  <svg style="width:0; height:0; position:absolute;" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gold-gradient-svg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C8860D" />
+        <stop offset="100%" stop-color="#F4D58D" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Premium Top Navigation -->
+  <nav class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="brand-logo">AURÉA</a>
+      
+      <div class="nav-links">
+        <a href="#ingredients" class="nav-link" id="nav-ingredients">Ingredients</a>
+        <a href="#brew" class="nav-link" id="nav-brew">The Brew</a>
+        <a href="#pour" class="nav-link" id="nav-pour">The Pour</a>
+        <a href="#order" class="nav-link" id="nav-order">Order</a>
+      </div>
+      
+      <div class="nav-cta-wrapper">
+        <a href="#order" class="btn-nav-cta" id="nav-cta">Order Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Premium Cinematic Preloader -->
+  <div class="loader" id="site-loader">
+    <div class="loader-content">
+      <h1 class="loader-logo">AURÉA</h1>
+      <div class="progress-container">
+        <div class="progress-bar" id="load-progress-bar"></div>
+      </div>
+      <span class="progress-text" id="load-progress-text">0%</span>
+    </div>
+  </div>
+
+  <!-- Main Scrollytelling Section -->
+  <div class="scroll-container" id="scroller">
+    <!-- Pinned Area -->
+    <div class="canvas-container">
+      <!-- Ambient Radial Glow Layer -->
+      <div class="radial-glow" id="ambient-glow"></div>
+      
+      <!-- Tactile Film Grain Overlay -->
+      <div class="noise-overlay"></div>
+      
+      <!-- Video Frame Canvas -->
+      <canvas id="tea-canvas"></canvas>
+      
+      <!-- Cinematic Text/Story Overlay -->
+      <div class="story-overlay">
+        
+        <!-- Beat 1: Hero (Scroll 0% - 15%, Frames 0-36) -->
+        <div class="story-beat beat-center" id="beat-hero">
+          <div class="beat-inner">
+            <h2 class="editorial-title">Brewed in <span class="focus-word">gold</span>.</h2>
+            <p class="editorial-body">A single leaf. A <em>quiet ritual</em>. Watch nature unfold into a cup of pure, <em>golden calm</em>.</p>
+            <div class="hero-actions">
+              <a href="#brew" class="btn-primary" id="btn-discover">Discover the Ritual ↓</a>
+              <a href="#brew" class="btn-text" id="btn-scroll">Scroll to Brew ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beat 2: Unwrapped (Scroll 15% - 28%, Frames 36-66) -->
+        <div class="story-beat beat-right" id="beat-unwrapped">
+          <div class="beat-inner">
+            <h2 class="editorial-title">Unwrapped.</h2>
+            <p class="editorial-body"><em>Chamomile, cinnamon, ginger, mint</em> and <em>cardamom</em> — released in slow motion, suspended in light.</p>
+          </div>
+        </div>
+
+        <!-- Beat 3: The Water Stirs (Scroll 28% - 40%, Frames 66-96) -->
+        <div class="story-beat beat-left" id="beat-water-stirs">
+          <div class="beat-inner">
+            <h2 class="editorial-title">The water stirs.</h2>
+            <p class="editorial-body">Heat rises. Tiny bubbles <em>bloom</em>. The herbs swirl and begin to <em>give their soul</em> to the water.</p>
+          </div>
+        </div>
+
+        <!-- Beat 4: Golden Amber (Scroll 40% - 70%, Frames 96-168) -->
+        <div class="story-beat beat-right" id="beat-golden-amber">
+          <div class="beat-inner">
+            <h2 class="editorial-title">A colour of gold.</h2>
+            <p class="editorial-body"><em>Clarity</em> turns to warmth. Light pours through <em>liquid amber</em>, alive with colour and movement.</p>
+          </div>
+        </div>
+
+        <!-- Beat 5: Moment of Calm (Scroll 70% - 100%, Frames 168-240) -->
+        <div class="story-beat beat-center" id="beat-moment-calm">
+          <div class="beat-inner">
+            <h2 class="editorial-title">Your moment of <span class="focus-word">calm</span>.</h2>
+            <p class="editorial-body">Freshly brewed, wrapped in steam and <em>warm light</em>. This is AURÉA — the art of <em>slowing down</em>.</p>
+            <div class="closing-actions">
+              <a href="#order" class="btn-primary" id="btn-order-now">Order Now</a>
+              <a href="#ingredients" class="btn-text" id="btn-see-ingredients">See the Ingredients</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Progress Tracker -->
+  <div class="scroll-progress-tracker" id="progress-tracker">
+    <svg class="progress-circle" width="50" height="50" viewBox="0 0 50 50">
+      <circle class="progress-circle-bg" cx="25" cy="25" r="21"></circle>
+      <circle class="progress-circle-fill" id="tracker-circle-fill" cx="25" cy="25" r="21"></circle>
+    </svg>
+    <div class="progress-value" id="tracker-value">00</div>
+    <div class="progress-label">Ritual progress</div>
+  </div>
+
+  <!-- Lenis Smooth Scroll Script -->
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+  
+  <!-- Main Application Script -->
+  <script src="app.js?v=1.0.1"></script>
+</body>
+</html>

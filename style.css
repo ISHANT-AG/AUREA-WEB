@@ -1,0 +1,792 @@
+/* ==========================================================================
+   AURÉA — DESIGN SYSTEM & LAYOUTS
+   ========================================================================== */
+
+/* Custom Variables */
+:root {
+  --bg-primary: #0A0705;
+  --bg-secondary: #14100A;
+  --accent-start: #C8860D;
+  --accent-end: #F4D58D;
+  --gold-mid: #D4AF37;
+  
+  --text-light-90: rgba(255, 255, 255, 0.9);
+  --text-light-60: rgba(255, 255, 255, 0.6);
+  --text-light-30: rgba(255, 255, 255, 0.3);
+  
+  --transition-slow: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-med: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s ease;
+}
+
+/* Reset & Document Baseline */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-light-90);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+  transition: var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.4);
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   NAVIGATION (Apple-style, Ultra-Minimal)
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Start hidden, transparent, translated slightly up */
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.navbar.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  background: rgba(20, 16, 10, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(244, 213, 141, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrolled styling */
+.nav-container {
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: var(--transition-med);
+}
+
+.logo:hover {
+  letter-spacing: 0.22em;
+  color: var(--accent-end);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-light-60);
+  text-decoration: none;
+  position: relative;
+  padding: 8px 0;
+  transition: var(--transition-med);
+}
+
+.nav-link:hover {
+  color: #FFFFFF;
+}
+
+/* Fine underline on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Glowing Gold CTA Border */
+.btn-nav-cta {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  padding: 10px 24px;
+  border-radius: 30px;
+  background: rgba(200, 134, 13, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 213, 141, 0.25);
+  transition: var(--transition-med);
+}
+
+.btn-nav-cta:hover {
+  color: #0A0705;
+  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  border-color: transparent;
+  box-shadow: 0 0 15px rgba(244, 213, 141, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CINEMATIC LOADING STATE
+   ========================================================================== */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s cubic-bezier(0.76, 0, 0.24, 1),
+              visibility 1.2s;
+  opacity: 1;
+  visibility: visible;
+}
+
+.loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: #FFFFFF;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: logoReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.progress-container {
+  width: 240px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  transition: width 0.15s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.progress-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--text-light-30);
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SCROLL STRUCTURE & CANVAS PINNING
+   ========================================================================== */
+.scroll-container {
+  width: 100%;
+  height: 500vh;
+  position: relative;
+  background-color: var(--bg-primary);
+  overflow-x: clip; /* Prevent horizontal scroll tracking on root document */
+}
+
+.canvas-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 5;
+  background-color: var(--bg-primary); /* matched to #0A0705 */
+}
+
+/* Custom visual styling to avoid flat rendering */
+#tea-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+  background-color: #0A0705;
+  /* subtle contrast and saturation curves to make it look premium */
+  filter: contrast(1.03) brightness(0.98);
+}
+
+/* Cinematic Glow & Ambient Warm Vignette */
+.radial-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(200, 134, 13, 0.08) 0%, rgba(10, 7, 5, 0) 65%),
+              radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
+  transition: opacity 1.5s ease;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   SCROLL-DRIVEN STORY OVERLAYS
+   ========================================================================== */
+.story-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.story-beat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  
+  /* Parent transitions only opacity and visibility to protect backdrop blur positioning context */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 1.2s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Glassmorphism Panel base styling */
+.beat-inner {
+  background: rgba(20, 16, 10, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 213, 141, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 48px;
+  width: 100%;
+  pointer-events: auto;
+  
+  /* Child transitions handles the translate transform to clear stacking context when active */
+  transform: translateY(30px);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Center Align (Hero & Close) */
+.beat-center {
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.beat-center .beat-inner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Left Align */
+.beat-left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.beat-left .beat-inner {
+  max-width: 540px;
+}
+
+/* Right Align */
+.beat-right {
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.beat-right .beat-inner {
+  max-width: 540px;
+  margin-left: auto;
+}
+
+/* ACTIVE STATE (Visible) */
+.story-beat.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.story-beat.active .beat-inner {
+  transform: none; /* Removing transform context completely so backdrop-filter blurs perfectly */
+}
+
+/* EXIT STATE (Moving up & fading out) */
+.story-beat.exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.story-beat.exit .beat-inner {
+  transform: translateY(-30px);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & EDITORIAL STYLING
+   ========================================================================== */
+.editorial-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 78px;
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  
+  /* Understated Warm Gradient Fill */
+  background: linear-gradient(180deg, #FFFFFF 40%, var(--gold-mid) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.editorial-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-light-60);
+  letter-spacing: -0.01em;
+}
+
+.beat-center .editorial-body {
+  max-width: 540px;
+}
+
+/* Buttons / Actions */
+.hero-actions, .closing-actions {
+  margin-top: 48px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Primary Amber/Gold Glow CTA Button */
+.btn-primary {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #FFFFFF;
+  background: rgba(200, 134, 13, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 213, 141, 0.3);
+  padding: 18px 40px;
+  border-radius: 40px;
+  box-shadow: 0 4px 20px rgba(200, 134, 13, 0.15);
+  transition: var(--transition-med);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  color: #0A0705;
+  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  border-color: transparent;
+  box-shadow: 0 8px 30px rgba(200, 134, 13, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Quiet Text Link button with subtle line */
+.btn-text {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-light-90);
+  padding: 18px 24px;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-med);
+}
+
+.btn-text::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: 1px;
+  background-color: var(--text-light-30);
+  transition: var(--transition-med);
+}
+
+.btn-text:hover {
+  color: var(--accent-end);
+}
+
+.btn-text:hover::after {
+  background-color: var(--accent-end);
+  width: calc(100% - 32px);
+  left: 16px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Adaptive Scales)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .editorial-title {
+    font-size: 60px;
+  }
+  
+  .editorial-body {
+    font-size: 16px;
+  }
+  
+  .beat-left, .beat-right {
+    padding: 0 6%;
+  }
+  
+  .beat-left .beat-inner, .beat-right .beat-inner {
+    max-width: 440px;
+    padding: 24px;
+  }
+  
+  .nav-links {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 70px;
+  }
+  
+  .nav-container {
+    padding: 0 20px;
+  }
+  
+  .nav-links {
+    display: none; /* Hide middle links on mobile for premium simplicity */
+  }
+  
+  .logo {
+    font-size: 22px;
+  }
+  
+  .editorial-title {
+    font-size: 42px;
+  }
+  
+  .editorial-body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  
+  .beat-left, .beat-right {
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+  
+  .beat-left .beat-inner, .beat-right .beat-inner {
+    max-width: 500px;
+    margin: 0 auto;
+    background: radial-gradient(circle, rgba(26, 18, 8, 0.45) 0%, rgba(10, 7, 5, 0) 80%);
+    padding: 20px 10px;
+  }
+  
+  .hero-actions, .closing-actions {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 36px;
+    width: 100%;
+  }
+  
+  .btn-primary, .btn-text {
+    width: 100%;
+    text-align: center;
+    padding: 16px 20px;
+  }
+  
+  .btn-text::after {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+  }
+  
+  .btn-text:hover::after {
+    width: 100px;
+    left: 50%;
+  }
+}
+
+/* ==========================================================================
+   CREATIVE BRAND INTERACTIVE DETAILS & ANIMATIONS (Awwwards-level)
+   ========================================================================== */
+
+/* 1. Cinematic Film Grain Noise Overlay */
+.noise-overlay {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035; /* ultra-subtle luxury print texture */
+  pointer-events: none;
+  z-index: 15;
+  animation: noiseOverlayTick 0.18s steps(4) infinite;
+}
+
+@keyframes noiseOverlayTick {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 15%); }
+  50% { transform: translate(-10%, 5%); }
+  60% { transform: translate(15%, -5%); }
+  70% { transform: translate(0, 10%); }
+  80% { transform: translate(-15%, -15%); }
+  90% { transform: translate(10%, 5%); }
+  100% { transform: translate(5%, -5%); }
+}
+
+/* 2. Scroll Progress Tracker Circle */
+.scroll-progress-tracker {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 70px;
+  height: 70px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-progress-tracker.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.progress-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 1.5;
+}
+
+.progress-circle-fill {
+  fill: none;
+  stroke: url(#gold-gradient-svg);
+  stroke-width: 1.5;
+  stroke-dasharray: 132;
+  stroke-dashoffset: 132;
+  transition: stroke-dashoffset 0.15s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.progress-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--accent-end);
+  position: relative;
+  top: 0;
+}
+
+.progress-label {
+  position: absolute;
+  bottom: -22px;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--text-light-30);
+  width: 120px;
+  text-align: center;
+  font-weight: 400;
+}
+
+/* 3. Custom Interactive Cursors */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-end);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(244, 213, 141, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  will-change: left, top;
+}
+
+/* Cursor hovered styles */
+.custom-cursor.hovered {
+  width: 0px;
+  height: 0px;
+  background-color: #FFFFFF;
+}
+
+.custom-cursor-follower.hovered {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(244, 213, 141, 0.85);
+  background-color: rgba(200, 134, 13, 0.08);
+}
+
+/* Hide on mobile devices for visual cleanliness */
+@media (hover: none) and (pointer: coarse) {
+  .custom-cursor, .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
+/* 4. Editorial Typography & Word Accents */
+.focus-word {
+  font-style: italic;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.editorial-body em, .editorial-body i {
+  font-style: italic;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--accent-end);
+  font-size: 20px;
+  letter-spacing: normal;
+  font-weight: 400;
+  padding: 0 2px;
+}
